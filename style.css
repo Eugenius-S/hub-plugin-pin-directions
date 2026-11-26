@@ -16,3 +16,13 @@ html.th-clean .pin-ico { width: calc(var(--icon-size, 16px) * 20 / 16); height: 
 html.th-clean .srow > .slot-sidebar-session:has(> .pin-dir) { order: 10; margin-left: 0; }
 html.th-clean li.has-forks:has(> .srow > .slot-sidebar-session > .pin-dir) > .fork-toggle { right: calc(8px + var(--icon-size, 16px) * 24 / 16 + 12px); }
 html.th-clean li.has-forks:has(> .srow > .slot-sidebar-session > .pin-dir):has(> .srow > :is(.dot, .glyph:is([data-s="busy"], [data-s="starting"], [data-s="failed"], [data-s="held"], [data-s="asleep"], [data-s="closed"], [data-s="absent"], [data-s="queued"]))) > .fork-toggle { right: calc(36px + var(--icon-size, 16px) * 24 / 16 + 12px); }
+/* Clean, "Detailed" list (html.th-clean-detail): the time of last activity is drawn at the top right corner of the row (clean.css ::before),
+   so the pin centered at the right edge sat on the digits. Two lines: the pin goes to the bottom line, like the status, and the time keeps
+   the top one (the name needs room for the time only beyond the pin's column). One line: the time moves left of the pin (and of the status) */
+html.th-clean.th-clean-detail #list .srow[data-clean-d][data-clean-two] > .slot-sidebar-session:has(> .pin-dir) { align-self: end; }
+html.th-clean.th-clean-detail #list li > .srow[data-clean-d][data-clean-two]:has(> .slot-sidebar-session > .pin-dir) .nm {
+  margin-inline-end: max(0px, calc(var(--clean-ago-w, 0px) - var(--icon-size, 16px) * 24 / 16)); }
+html.th-clean.th-clean-detail #list li > .srow[data-clean-d][data-clean-two]:has(> .slot-sidebar-session > .pin-dir):has(> :is(.dot, .tag, .glyph:not([data-s="idle"], [data-s="dialog"]))) .nm {
+  margin-inline-end: max(0px, calc(var(--clean-ago-w, 0px) - 28px - var(--icon-size, 16px) * 24 / 16)); }
+html.th-clean.th-clean-detail #list li > .srow[data-clean-d]:not([data-clean-two]):has(> .slot-sidebar-session > .pin-dir)::before { inset-inline-end: calc(8px + var(--icon-size, 16px) * 24 / 16 + 4px); }
+html.th-clean.th-clean-detail #list li > .srow[data-clean-d]:not([data-clean-two]):has(> .slot-sidebar-session > .pin-dir):has(> :is(.dot, .tag, .glyph:not([data-s="idle"], [data-s="dialog"])))::before { inset-inline-end: calc(36px + var(--icon-size, 16px) * 24 / 16 + 4px); }
