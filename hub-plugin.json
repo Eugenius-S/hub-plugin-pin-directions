@@ -5,7 +5,7 @@
   "iconSource": "icons8:forma-regular-filled/phOO9aj96IBz",
   "description": "The pin on a direction in the sidebar keeps it at the top of the \"Directions\" block",
   "why": "Your main directions stay on top, however many there are",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "hub": "^1.10",
   "web": "main.js",
   "i18n": {
